@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*secret*
+*token*
+
+# Model weights and upstream checkout
+models/
+*.safetensors
+*.ckpt
+*.pth
+*.bin
+*.pt
+*.onnx
+FlashVSR/
+Block-Sparse-Attention/
+
+# Runtime data
+inputs/
+outputs/
+jobs/
+logs/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.png
+*.jpg
+*.jpeg
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/

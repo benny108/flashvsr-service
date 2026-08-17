@@ -1,0 +1,26 @@
+[Unit]
+Description=Private FlashVSR resident video upscaler
+After=network-online.target mimimax-h3-gateway.service
+Wants=network-online.target mimimax-h3-gateway.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/agent-data/flashvsr
+Environment=PYTHONUNBUFFERED=1
+Environment=FLASHVSR_HOST=127.0.0.1
+Environment=FLASHVSR_PORT=18302
+Environment=FLASHVSR_GPU_LOCK=/run/lock/ltx-h3-gpu.lock
+Environment=FLASHVSR_ENCODER=nvenc
+Environment=FLASHVSR_ENCODE_CHUNK=4
+ExecStart=/agent-data/flashvsr/.venv/bin/python /agent-data/flashvsr/service/flashvsr_worker.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+LimitNOFILE=1048576
+StandardOutput=append:/agent-data/flashvsr/logs/worker.log
+StandardError=append:/agent-data/flashvsr/logs/worker.log
+
+[Install]
+WantedBy=multi-user.target
